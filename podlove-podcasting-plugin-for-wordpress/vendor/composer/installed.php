@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'podlove/podcast-publisher',
-        'pretty_version' => '4.5.9',
-        'version' => '4.5.9.0',
-        'reference' => '146ef713d09494edd1d8dc3fb0b8f12ee0e0fed8',
+        'pretty_version' => '4.5.10',
+        'version' => '4.5.10.0',
+        'reference' => 'f86fab59f42f0fbc9df3e547377cbb8481469314',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -134,9 +134,9 @@
             'dev_requirement' => false,
         ),
         'podlove/podcast-publisher' => array(
-            'pretty_version' => '4.5.9',
-            'version' => '4.5.9.0',
-            'reference' => '146ef713d09494edd1d8dc3fb0b8f12ee0e0fed8',
+            'pretty_version' => '4.5.10',
+            'version' => '4.5.10.0',
+            'reference' => 'f86fab59f42f0fbc9df3e547377cbb8481469314',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -236,9 +236,9 @@
             'dev_requirement' => false,
         ),
         'symfony/yaml' => array(
-            'pretty_version' => 'v6.0.19',
-            'version' => '6.0.19.0',
-            'reference' => 'deec3a812a0305a50db8ae689b183f43d915c884',
+            'pretty_version' => 'v5.4.57',
+            'version' => '5.4.57.0',
+            'reference' => '73f95622dbbab664af9db510424f267807bd1080',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/yaml',
             'aliases' => array(),

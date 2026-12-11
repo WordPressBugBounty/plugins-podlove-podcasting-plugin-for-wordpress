@@ -2,8 +2,8 @@
 Contributors: eteubert
 Donate link: https://opencollective.com/podlove
 Tags: podlove, podcast, publishing, rss, audio
-Tested up to: 7.1
-Stable tag: 4.5.9
+Tested up to: 7.2
+Stable tag: 4.5.10
 Requires at least: 5.7.0
 Requires PHP: 8.0
 License: MIT
@@ -124,6 +124,24 @@ This product includes GeoLite2 data created by MaxMind, available from http://ww
 6. Includes the Podlove Web Player. One more thing: you can manage and present all contributors easily.
 
 == Changelog ==
+
+= 4.5.10 =
+
+* Use the browser’s built-in color picker in the Subscribe Button widget.
+* Localize relative timestamps for completed jobs on the Tools screen.
+* Reduce the SVG file sizes of the Episodes and Podlove icons in the WordPress admin menu.
+
+**Fixed**
+
+* Preserve spaces between transcript cues in the episode editor preview.
+
+**Security**
+
+* Restrict access to private contributor details and return Gravatar URLs in the v1 REST API.
+* Prevent disclosure of protected episode chapters, Open Graph metadata, and podcast feed entries.
+* Updated JavaScript dependencies to address known security vulnerabilities
+* Backport the Twig template compiler fix for CVE-2026-46633.
+* Use a patched Symfony YAML version to address CVE-2026-109413.
 
 = 4.5.9 =
 
