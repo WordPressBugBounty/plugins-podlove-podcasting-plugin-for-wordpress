@@ -21,6 +21,7 @@ use PodlovePublisher_Vendor\Twig\Node\Expression\ConstantExpression;
 use PodlovePublisher_Vendor\Twig\Node\Expression\FilterExpression;
 use PodlovePublisher_Vendor\Twig\Node\Expression\InlinePrint;
 use PodlovePublisher_Vendor\Twig\Node\ImportNode;
+use PodlovePublisher_Vendor\Twig\Node\MacroNode;
 use PodlovePublisher_Vendor\Twig\Node\ModuleNode;
 use PodlovePublisher_Vendor\Twig\Node\Node;
 use PodlovePublisher_Vendor\Twig\Node\PrintNode;
@@ -45,6 +46,7 @@ final class EscaperNodeVisitor implements NodeVisitorInterface
     public function enterNode(Node $node, Environment $env): Node
     {
         if ($node instanceof ModuleNode) {
+            $this->statusStack = $node->hasAttribute('autoescape') ? [$node->getAttribute('autoescape')] : [];
             if ($env->hasExtension(EscaperExtension::class) && $defaultStrategy = $env->getExtension(EscaperExtension::class)->getDefaultStrategy($node->getTemplateName())) {
                 $this->defaultStrategy = $defaultStrategy;
             }
@@ -53,7 +55,10 @@ final class EscaperNodeVisitor implements NodeVisitorInterface
         } elseif ($node instanceof AutoEscapeNode) {
             $this->statusStack[] = $node->getAttribute('value');
         } elseif ($node instanceof BlockNode) {
-            $this->statusStack[] = $this->blocks[$node->getAttribute('name')] ?? $this->needEscaping();
+            $this->statusStack[] = $this->blocks[$node->getAttribute('name')]
+                ?? ($node->hasAttribute('autoescape') ? $node->getAttribute('autoescape') : $this->needEscaping());
+        } elseif ($node instanceof MacroNode) {
+            $this->statusStack[] = $node->hasAttribute('autoescape') ? $node->getAttribute('autoescape') : $this->needEscaping();
         } elseif ($node instanceof ImportNode) {
             $this->safeVars[] = $node->getNode('var')->getAttribute('name');
         }
@@ -74,7 +79,7 @@ final class EscaperNodeVisitor implements NodeVisitorInterface
             }
             return $this->escapePrintNode($node, $env, $type);
         }
-        if ($node instanceof AutoEscapeNode || $node instanceof BlockNode) {
+        if ($node instanceof AutoEscapeNode || $node instanceof BlockNode || $node instanceof MacroNode) {
             array_pop($this->statusStack);
         } elseif ($node instanceof BlockReferenceNode) {
             $this->blocks[$node->getAttribute('name')] = $this->needEscaping();

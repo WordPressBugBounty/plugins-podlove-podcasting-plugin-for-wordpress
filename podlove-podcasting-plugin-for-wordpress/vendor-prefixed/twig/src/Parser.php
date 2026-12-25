@@ -31,6 +31,17 @@ use PodlovePublisher_Vendor\Twig\Util\ReflectionCallable;
 class Parser
 {
     private $stack = [];
+    private array $autoescapeStack = [];
+
+    public function pushAutoescapeStrategy($strategy): void
+    {
+        $this->autoescapeStack[] = $strategy;
+    }
+
+    public function popAutoescapeStrategy(): void
+    {
+        array_pop($this->autoescapeStack);
+    }
     private $stream;
     private $parent;
     private $visitors;
@@ -61,6 +72,9 @@ class Parser
         if (null === $this->expressionParser) {
             $this->expressionParser = new ExpressionParser($this, $this->env);
         }
+        if ($stream !== $this->stream) {
+            $this->autoescapeStack = [];
+        }
         $this->stream = $stream;
         $this->parent = null;
         $this->blocks = [];
@@ -84,6 +98,9 @@ class Parser
             throw $e;
         }
         $node = new ModuleNode(new BodyNode([$body]), $this->parent, new Node($this->blocks), new Node($this->macros), new Node($this->traits), $this->embeddedTemplates, $stream->getSourceContext());
+        if ($this->autoescapeStack) {
+            $node->setAttribute('autoescape', end($this->autoescapeStack));
+        }
         $traverser = new NodeTraverser($this->env, $this->visitors);
         /**
          * @var ModuleNode $node
@@ -190,6 +207,9 @@ class Parser
         if (isset($this->blocks[$name])) {
             throw new SyntaxError(\sprintf("The block '%s' has already been defined line %d.", $name, $this->blocks[$name]->getTemplateLine()), $this->getCurrentToken()->getLine(), $this->blocks[$name]->getSourceContext());
         }
+        if ($this->autoescapeStack) {
+            $value->setAttribute('autoescape', end($this->autoescapeStack));
+        }
         $this->blocks[$name] = new BodyNode([$value], [], $value->getTemplateLine());
     }
     public function hasMacro(string $name): bool
@@ -199,6 +219,9 @@ class Parser
     }
     public function setMacro(string $name, MacroNode $node): void
     {
+        if ($this->autoescapeStack) {
+            $node->setAttribute('autoescape', end($this->autoescapeStack));
+        }
         $this->macros[$name] = $node;
     }
     public function addTrait($trait): void

@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'podlove/podcast-publisher',
-        'pretty_version' => '4.5.10',
-        'version' => '4.5.10.0',
-        'reference' => 'f86fab59f42f0fbc9df3e547377cbb8481469314',
+        'pretty_version' => '4.5.11',
+        'version' => '4.5.11.0',
+        'reference' => '5cc43bd26dc38d2f51298f3ca2d989ba44a7b983',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -134,9 +134,9 @@
             'dev_requirement' => false,
         ),
         'podlove/podcast-publisher' => array(
-            'pretty_version' => '4.5.10',
-            'version' => '4.5.10.0',
-            'reference' => 'f86fab59f42f0fbc9df3e547377cbb8481469314',
+            'pretty_version' => '4.5.11',
+            'version' => '4.5.11.0',
+            'reference' => '5cc43bd26dc38d2f51298f3ca2d989ba44a7b983',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
